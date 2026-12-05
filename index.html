@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="KKN Ventures — creative, digital, media, technology and events solutions founded by Kollu Koushik Naidu.">
+<title>KKN Ventures | One Brand. Endless Possibilities.</title>
+
+<style>
+:root{--bg:#090909;--panel:#121212;--panel2:#171717;--gold:#c9a96e;--gold2:#ead7ae;--muted:#aaa39a;--line:rgba(201,169,110,.22);--white:#f5f1e9}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1160px,calc(100% - 44px));margin:auto}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;font-weight:700}
+.gold{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;border:1px solid var(--gold);color:#100e0a;background:var(--gold);font-size:.82rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+.btn:hover{background:transparent;color:var(--gold)}
+.btn.ghost{background:transparent;color:var(--gold)}
+.btn.ghost:hover{background:var(--gold);color:#100e0a}
+
+header{position:sticky;top:0;z-index:10;background:rgba(9,9,9,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between}
+.brand-lockup{display:flex;align-items:center;gap:11px;color:var(--gold)}
+.brand-mark{width:48px;height:48px;flex:none}
+.brand-type{display:flex;flex-direction:column;gap:2px}
+.brand-type strong{font:700 1.32rem Georgia,serif;letter-spacing:.13em;white-space:nowrap}
+.brand-type em{font-style:normal;color:var(--white)}
+.brand-type small{font:600 .48rem Arial,sans-serif;letter-spacing:.13em;color:#c9c1b4;white-space:nowrap}
+.navlinks{display:flex;gap:25px;font-size:.77rem;color:#d5d0c8}
+.navlinks a:hover{color:var(--gold)}
+.menu{display:none;background:none;border:1px solid var(--line);color:var(--gold);padding:8px 12px}
+
+.hero{min-height:690px;display:flex;align-items:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 45%,rgba(145,105,48,.19),transparent 42%),linear-gradient(115deg,#090909 48%,#17130d 100%)}
+.hero:after{content:"KKN";position:absolute;right:3%;bottom:-.25em;font:clamp(12rem,30vw,27rem)/1 Georgia,serif;color:rgba(201,169,110,.055);pointer-events:none}
+.hero-content{position:relative;z-index:1;max-width:760px;padding:100px 0}
+.hero h1{font:clamp(3rem,7.5vw,6.7rem)/.98 Georgia,serif;font-weight:400;letter-spacing:-.045em;margin:22px 0}
+.hero h1 span{color:var(--gold);font-style:italic}
+.hero p{max-width:620px;color:#c2bbb0;font-size:1.08rem}
+.hero-services{max-width:700px;margin:18px 0;color:var(--gold2);font-size:.68rem;font-weight:700;letter-spacing:.13em;line-height:2}
+.hero-services i{font-style:normal;color:var(--gold);padding:0 4px}
+.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}
+.hero-note{margin-top:58px;padding-top:18px;border-top:1px solid var(--line);display:flex;gap:34px;flex-wrap:wrap;color:#aaa;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase}
+
+section{padding:94px 0}
+.section-head{max-width:720px;margin-bottom:42px}
+.section-head h2{font:clamp(2.3rem,5vw,4rem)/1.05 Georgia,serif;font-weight:400;margin:12px 0 15px}
+.section-head p{color:var(--muted);margin:0}
+.intro{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.intro-card{border:1px solid var(--line);padding:38px;background:linear-gradient(145deg,#19150f,#0e0e0e);min-height:300px;display:flex;flex-direction:column;justify-content:space-between}
+.intro-card .big{font:4rem Georgia,serif;color:var(--gold)}
+.intro-copy p{color:var(--muted)}
+
+.services{background:#0e0e0e}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.service{border:1px solid var(--line);padding:25px;background:linear-gradient(145deg,#151515,#0c0c0c);min-height:245px;transition:.25s}
+.service:hover{transform:translateY(-4px);border-color:var(--gold)}
+.num{font:1rem Georgia,serif;color:var(--gold)}
+.service h3{font:1.35rem Georgia,serif;font-weight:400;margin:12px 0}
+.service p{font-size:.88rem;color:var(--muted);margin:0}
+.service ul{padding-left:17px;color:#bcb5aa;font-size:.82rem;margin:15px 0 0}
+.service li{margin:4px 0}
+
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.step{padding:24px 20px;border-top:1px solid var(--gold)}
+.step b{font:2rem Georgia,serif;color:var(--gold)}
+.step h3{font:1.15rem Georgia,serif;font-weight:400}
+.step p{font-size:.85rem;color:var(--muted)}
+
+.talent{background:linear-gradient(110deg,#15120d,#0c0c0c)}
+.talent-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.talent-panel{padding:32px;border:1px solid var(--line);background:#0d0d0d}
+.tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.tag{border:1px solid var(--line);padding:8px 12px;color:#d5c9b5;font-size:.78rem}
+
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:65px;align-items:center}
+.founder-box{border:1px solid var(--line);padding:35px;background:#12100c}
+.founder-box .initials{font:5rem Georgia,serif;color:var(--gold);border-bottom:1px solid var(--line);padding-bottom:20px}
+.founder-box h3{font:1.6rem Georgia,serif;font-weight:400}
+.founder-box p,.about-copy p{color:var(--muted)}
+
+.contact{background:#111}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px}
+.contact-info{display:grid;gap:18px;margin-top:30px}
+.contact-item{border-bottom:1px solid var(--line);padding-bottom:14px}
+.contact-item small{display:block;color:var(--gold);text-transform:uppercase;letter-spacing:.16em;font-size:.68rem}
+.contact-item a{font-size:1.02rem}
+.form{display:grid;gap:13px}
+.form input,.form select,.form textarea{width:100%;background:#090909;border:1px solid #39332a;padding:14px;color:var(--white);font:inherit}
+.form textarea{min-height:120px;resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:1px solid var(--gold)}
+.form-note{color:#888;font-size:.75rem}
+
+footer{padding:28px 0;border-top:1px solid var(--line);color:#918a80;font-size:.78rem}
+.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media(max-width:850px){
+.navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:#0b0b0b;padding:20px 24px;flex-direction:column;border-bottom:1px solid var(--line)}
+.navlinks.open{display:flex}
+.menu{display:block}
+.service-grid{grid-template-columns:repeat(2,1fr)}
+.intro,.talent-layout,.about,.contact-grid{grid-template-columns:1fr;gap:35px}
+.process-grid{grid-template-columns:repeat(2,1fr)}
+.hero{min-height:610px}
+}
+
+@media(max-width:560px){
+.brand-mark{width:40px;height:40px}
+.brand-type strong{font-size:1.08rem}
+.brand-type small{font-size:.39rem;letter-spacing:.08em}
+.wrap{width:min(100% - 32px,1160px)}
+section{padding:70px 0}
+.service-grid{grid-template-columns:1fr}
+.process-grid{grid-template-columns:1fr 1fr}
+.hero-content{padding:80px 0}
+.hero-note{gap:14px}
+.intro-card{padding:26px}
+.section-head{margin-bottom:30px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap nav">
+<a class="brand-lockup" href="#home" aria-label="KKN Ventures home">
+<svg class="brand-mark" viewBox="0 0 64 64" role="img" aria-label="KKN monogram">
+<path d="M8 8H56V56H8Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+<path d="M18 45V19M18 32L35 19M18 32L36 45M42 19V45M42 19L53 32L42 45" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>
+<span class="brand-type">
+<strong>KKN <em>VENTURES</em></strong>
+<small>CREATIVE • DIGITAL • MEDIA • TECHNOLOGY • EVENTS</small>
+</span>
+</a>
+
+<nav class="navlinks" id="navlinks">
+<a href="#about">ABOUT</a>
+<a href="#services">SERVICES</a>
+<a href="#talent">TALENT</a>
+<a href="#process">HOW WE WORK</a>
+<a href="#contact">CONTACT</a>
+</nav>
+
+<button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')">MENU</button>
+</div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+<div class="wrap">
+<div class="hero-content">
+<div class="eyebrow">Creative • Digital • Media • Technology • Events</div>
+<h1>One Brand.<br><span>Endless</span><br>Possibilities.</h1>
+<div class="hero-services">ADVERTISING <i>•</i> AI <i>•</i> PRODUCTION <i>•</i> PHOTOGRAPHY <i>•</i> EVENTS <i>•</i> TALENT <i>•</i> TECHNOLOGY</div>
+<p>KKN Ventures brings advertising, AI, production, photography, events, talent and technology together under one roof.</p>
+<div class="actions">
+<a class="btn" href="#contact">Start a project</a>
+<a class="btn ghost" href="#services">Explore services</a>
+</div>
+<div class="hero-note">
+<span>Brand & business growth</span>
+<span>Visual storytelling</span>
+<span>End-to-end production</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap intro">
+<div class="intro-card">
+<div class="eyebrow">One partner. Many possibilities.</div>
+<div class="big">360°</div>
+<div>
+<h3 style="font:1.7rem Georgia,serif;font-weight:400;margin:0">A complete creative and growth partner.</h3>
+<p style="color:#aaa;margin-bottom:0">From first concept to final campaign.</p>
+</div>
+</div>
+
+<div class="intro-copy">
+<div class="eyebrow">Who we are</div>
+<div class="section-head">
+<h2>Creativity with a <span class="gold">business purpose.</span></h2>
+<p>KKN Ventures is a creative, digital and media solutions brand serving D2C businesses, corporates, startups, entrepreneurs and individuals. We combine thoughtful strategy, compelling content and modern technology to help ideas connect with audiences.</p>
+</div>
+<p>Whether you need a high-impact advertisement, a stronger digital presence, a website, a campaign shoot or complete event coverage, we bring the right creative services together for your brief.</p>
+<a class="btn ghost" href="#contact">Talk to our team</a>
+</div>
+</div>
+</section>
+
+<section class="services" id="services">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow">What we do</div>
+<h2>Our services, <span class="gold">under one roof.</span></h2>
+<p>A broad service portfolio for brands, businesses and memorable moments. Services are delivered directly or with specialist production partners depending on the project.</p>
+</div>
+
+<div class="service-grid">
+
+<article class="service">
+<div class="num">01 / DIGITAL GROWTH</div>
+<h3>Digital Marketing & Performance</h3>
+<p>Reach the right audience and turn attention into measurable action.</p>
+<ul>
+<li>Meta Ads — Instagram & Facebook</li>
+<li>Google Search, Display & YouTube Ads</li>
+<li>LinkedIn campaigns and lead generation</li>
+<li>Retargeting, media planning and CRO</li>
+<li>Campaign tracking and optimization</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">02 / SEARCH VISIBILITY</div>
+<h3>SEO, AEO & AI Search</h3>
+<p>Make your brand easier to discover across search experiences.</p>
+<ul>
+<li>Technical, on-page and off-page SEO</li>
+<li>Local and e-commerce SEO</li>
+<li>Answer Engine Optimization (AEO)</li>
+<li>Generative Engine Optimization (GEO)</li>
+<li>Keyword research, audits and content optimization</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">03 / AI CREATIVE</div>
+<h3>AI Advertising & Creative Studio</h3>
+<p>Explore new creative possibilities with AI-assisted production.</p>
+<ul>
+<li>AI-generated ad concepts and videos</li>
+<li>Product visuals and virtual models</li>
+<li>AI voiceovers, dubbing and avatars</li>
+<li>Creative variations and localization</li>
+<li>AI-assisted editing and storyboarding</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">04 / WEB & TECHNOLOGY</div>
+<h3>Website Design & Development</h3>
+<p>Build a polished digital home for your brand and business.</p>
+<ul>
+<li>Corporate, portfolio and e-commerce websites</li>
+<li>Shopify and WordPress development</li>
+<li>Landing pages and website redesign</li>
+<li>Maintenance, hosting and security coordination</li>
+<li>Analytics, CRM and payment integrations</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">05 / SOCIAL & BRAND</div>
+<h3>Social Media & Branding</h3>
+<p>Create a consistent identity and a stronger social presence.</p>
+<ul>
+<li>Instagram, Facebook and LinkedIn management</li>
+<li>Content calendars, reels and posts</li>
+<li>Community management and reporting</li>
+<li>Logo, identity and brand guidelines</li>
+<li>Influencer collaborations and reputation support</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">06 / FILM & ADVERTISING</div>
+<h3>Advertising Films & Video Production</h3>
+<p>Tell your story with purpose, craft and cinematic impact.</p>
+<ul>
+<li>D2C and corporate advertisements</li>
+<li>Product promos and brand films</li>
+<li>Corporate profiles and testimonials</li>
+<li>Explainer, training and recruitment videos</li>
+<li>YouTube, podcast and music video production</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">07 / PHOTOGRAPHY</div>
+<h3>Photography & Cinematography</h3>
+<p>Capture products, people, brands and important moments.</p>
+<ul>
+<li>Product, food, fashion and jewellery shoots</li>
+<li>E-commerce catalogue photography</li>
+<li>Corporate portraits and lifestyle shoots</li>
+<li>Wedding, pre-wedding and event coverage</li>
+<li>Drone photography and videography</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">08 / EVENTS</div>
+<h3>Events & Special Occasions</h3>
+<p>Professional coverage for celebrations and business events.</p>
+<ul>
+<li>Weddings and birthdays</li>
+<li>Corporate events and conferences</li>
+<li>Product launches and brand activations</li>
+<li>Concerts, award ceremonies and seminars</li>
+<li>Live streaming and event highlight films</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">09 / EQUIPMENT</div>
+<h3>Camera & Equipment Rentals</h3>
+<p>Production equipment options for creators and production teams.</p>
+<ul>
+<li>Cinema, DSLR and mirrorless cameras</li>
+<li>Lenses, gimbals and tripods</li>
+<li>Lighting and audio equipment</li>
+<li>Drones and production accessories</li>
+<li>Complete shooting packages, subject to availability</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">10 / DESIGN</div>
+<h3>Graphic Design & Motion</h3>
+<p>Visual systems and creative assets that make brands recognizable.</p>
+<ul>
+<li>Logos, brochures and catalogues</li>
+<li>Packaging, labels and presentations</li>
+<li>Social media and advertising creatives</li>
+<li>Motion graphics and 2D/3D animation</li>
+<li>UI/UX design support</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">11 / COMMERCE</div>
+<h3>E-commerce & D2C Growth</h3>
+<p>Support the customer journey from discovery to repeat purchase.</p>
+<ul>
+<li>Shopify store and marketplace support</li>
+<li>Amazon and Flipkart listing optimization</li>
+<li>Marketplace advertising and product launches</li>
+<li>Email, SMS and WhatsApp campaigns</li>
+<li>Retention and abandoned-cart journeys</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">12 / AUTOMATION</div>
+<h3>Automation, Analytics & Technology</h3>
+<p>Connect tools and simplify repetitive marketing workflows.</p>
+<ul>
+<li>AI and website chatbots</li>
+<li>WhatsApp and lead automation</li>
+<li>CRM and email automation setup</li>
+<li>GA4, Tag Manager and Meta Pixel setup</li>
+<li>Conversion tracking and reporting dashboards</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">13 / TALENT</div>
+<h3>Model Management & Casting</h3>
+<p>Find and coordinate suitable talent for commercial and creative shoots.</p>
+<ul>
+<li>Male and female commercial models</li>
+<li>Fashion, lifestyle and fitness models</li>
+<li>E-commerce, product and jewellery models</li>
+<li>Actors, brand ambassadors and background artists</li>
+<li>Casting coordination, makeup and styling teams</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">14 / STRATEGY</div>
+<h3>Consulting & Brand Growth</h3>
+<p>Bring clarity to your brand, marketing and communication plans.</p>
+<ul>
+<li>Brand and marketing strategy</li>
+<li>Campaign concepts and creative direction</li>
+<li>Market and competitor research</li>
+<li>PR and media outreach coordination</li>
+<li>Digital marketing training and workshops</li>
+</ul>
+</article>
+
+<article class="service">
+<div class="num">15 / EXTENDED PRODUCTION</div>
+<h3>Production Crew & Creative Talent</h3>
+<p>Coordinate the people and expertise needed to bring a production together.</p>
+<ul>
+<li>Directors and cinematographers</li>
+<li>Makeup artists and hairstylists</li>
+<li>Fashion and costume stylists</li>
+<li>Voice-over artists and presenters</li>
+<li>Editors, animators and production crew</li>
+</ul>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="talent" id="talent">
+<div class="wrap talent-layout">
+<div>
+<div class="eyebrow">KKN Talent & Casting</div>
+<div class="section-head">
+<h2>The right faces for <span class="gold">your story.</span></h2>
+<p>Model sourcing and casting coordination for advertisements, product shoots, fashion, lifestyle campaigns and brand films.</p>
+</div>
+<p style="color:var(--muted)">We help clients identify talent suited to the campaign brief and coordinate supporting creative professionals. Talent, dates, usage rights and availability are confirmed project by project.</p>
+<a class="btn" href="#contact">Enquire about casting</a>
+</div>
+
+<div class="talent-panel">
+<div class="eyebrow">Talent & crew network</div>
+<h3 style="font:1.8rem Georgia,serif;font-weight:400">From casting to camera-ready.</h3>
+<div class="tags">
+<span class="tag">Male Models</span>
+<span class="tag">Female Models</span>
+<span class="tag">Fashion Models</span>
+<span class="tag">Commercial Actors</span>
+<span class="tag">Brand Ambassadors</span>
+<span class="tag">Lifestyle Talent</span>
+<span class="tag">Makeup Artists</span>
+<span class="tag">Hair Stylists</span>
+<span class="tag">Fashion Stylists</span>
+<span class="tag">Voice Artists</span>
+<span class="tag">Background Artists</span>
+<span class="tag">Production Crew</span>
+</div>
+</div>
+</div>
+</section>
+
+<section id="process">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow">The KKN approach</div>
+<h2>Good work starts with <span class="gold">a clear process.</span></h2>
+<p>One point of contact, a considered plan and a focused team for every brief.</p>
+</div>
+
+<div class="process-grid">
+<div class="step"><b>01</b><h3>Discover</h3><p>We understand your goals, audience, budget and timeline.</p></div>
+<div class="step"><b>02</b><h3>Plan</h3><p>We shape the strategy, creative direction and project scope.</p></div>
+<div class="step"><b>03</b><h3>Create</h3><p>Our team and partners produce, build and launch the work.</p></div>
+<div class="step"><b>04</b><h3>Grow</h3><p>We review outcomes and identify opportunities to improve.</p></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="wrap about">
+<div class="founder-box">
+<div class="eyebrow">Founder</div>
+<div class="initials">KKN</div>
+<h3>Kollu Koushik Naidu</h3>
+<p>Founder, KKN Ventures</p>
+</div>
+
+<div class="about-copy">
+<div class="eyebrow">The person behind the vision</div>
+<div class="section-head">
+<h2>Driven by ideas. Focused on <span class="gold">impact.</span></h2>
+<p>KKN Ventures is founded by Kollu Koushik Naidu with a vision to bring creative production, advertising and digital solutions together in one place.</p>
+</div>
+<p>Our approach is built around understanding each client's objective and matching it with the right strategy, creative execution and production capabilities.</p>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="wrap contact-grid">
+<div>
+<div class="eyebrow">Let's create something remarkable</div>
+<div class="section-head">
+<h2>Have a project in <span class="gold">mind?</span></h2>
+<p>Tell us what you're looking to create. Reach out for advertising, digital marketing, websites, production, events, equipment rentals or talent bookings.</p>
+</div>
+
+<div class="contact-info">
+<div class="contact-item">
+<small>Call / WhatsApp</small>
+<a href="tel:+917483295356">+91 74832 95356</a>
+</div>
+
+<div class="contact-item">
+<small>Email</small>
+<a href="mailto:koushikvkk786@gmail.com">koushikvkk786@gmail.com</a>
+</div>
+
+<div class="contact-item">
+<small>Founder</small>
+<span>Kollu Koushik Naidu</span>
+</div>
+
+<div class="contact-item">
+<small>Instagram</small>
+<a href="https://www.instagram.com/kollu_koushik_naidu_kkn?lqvp=bGw3NjJkcXQ1a3Vq&amp;utm_source=qr" target="_blank" rel="noopener noreferrer">@kollu_koushik_naidu_kkn ↗</a>
+</div>
+
+<div class="contact-item">
+<small>LinkedIn</small>
+<a href="https://www.linkedin.com/in/kollu-koushik-naidu-%EF%A3%BF-631218289?utm_source=share_via&amp;utm_content=profile&amp;utm_medium=member_ios" target="_blank" rel="noopener noreferrer">Kollu Koushik Naidu ↗</a>
+</div>
+</div>
+</div>
+
+<form class="form" onsubmit="sendMail(event)">
+<input id="name" required placeholder="Your name">
+<input id="email" type="email" required placeholder="Your email">
+<input id="phone" placeholder="Phone number">
+
+<select id="service" required>
+<option value="">Select a service</option>
+<option>Digital marketing & ads</option>
+<option>SEO / AEO / AI search</option>
+<option>AI advertising & creative</option>
+<option>Website design & development</option>
+<option>Branding & social media</option>
+<option>Video / film production</option>
+<option>Photography / events</option>
+<option>Camera & equipment rental</option>
+<option>Model booking / casting</option>
+<option>Other / multiple services</option>
+</select>
+
+<textarea id="message" placeholder="Tell us about your project"></textarea>
+<button class="btn" type="submit">Send enquiry</button>
+<div class="form-note">Submit this form to send your enquiry directly to KKN Ventures on WhatsApp.</div>
+</form>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap foot">
+<span>© <span id="year"></span> KKN Ventures. All rights reserved.</span>
+<span>Founded by Kollu Koushik Naidu · Creative • Digital • Media • Technology • Events</span>
+</div>
+</footer>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+
+function sendMail(e){
+  e.preventDefault();
+
+  const n=document.getElementById('name').value.trim();
+  const em=document.getElementById('email').value.trim();
+  const p=document.getElementById('phone').value.trim();
+  const s=document.getElementById('service').value;
+  const m=document.getElementById('message').value.trim();
+
+  const message = [
+    'Hello KKN Ventures! I would like to enquire about your services.',
+    '',
+    `Name: ${n}`,
+    `Email: ${em}`,
+    `Phone: ${p || 'Not provided'}`,
+    `Service: ${s}`,
+    `Project details: ${m || 'Not provided'}`
+  ].join('\n');
+
+  const whatsappUrl = 'https://wa.me/917483295356?text=' + encodeURIComponent(message);
+  window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+}
+</script>
+
+</body>
+</html>
