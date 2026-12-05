@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="KKN Ventures — creative, digital, media, technology and events solutions founded by Kollu Koushik Naidu.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#090909">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
 <title>KKN Ventures | One Brand. Endless Possibilities.</title>
 
 <style>
@@ -92,7 +96,7 @@ section{padding:94px 0}
 .form input:focus,.form select:focus,.form textarea:focus{outline:1px solid var(--gold)}
 .form-note{color:#888;font-size:.75rem}
 
-footer{padding:28px 0;border-top:1px solid var(--line);color:#918a80;font-size:.78rem}
+footer{padding:28px 0 90px;border-top:1px solid var(--line);color:#918a80;font-size:.78rem}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 @media(max-width:850px){
@@ -545,6 +549,9 @@ section{padding:70px 0}
 </footer>
 
 <script>
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+
 document.getElementById('year').textContent=new Date().getFullYear();
 
 function sendMail(e){
@@ -569,6 +576,26 @@ function sendMail(e){
   const whatsappUrl = 'https://wa.me/917483295356?text=' + encodeURIComponent(message);
   window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 }
+</script>
+
+<button class="btn" id="installBtn" type="button" style="position:fixed;right:16px;bottom:16px;z-index:20;cursor:pointer;background:#c9a96e;color:#100e0a">Install App</button>
+<div id="installHelp" hidden style="position:fixed;left:16px;right:16px;bottom:76px;z-index:20;max-width:420px;margin-left:auto;background:#12100c;border:1px solid #c9a96e;padding:16px;font-size:.85rem"></div>
+
+<script>
+(function(){
+  const b=document.getElementById('installBtn'), help=document.getElementById('installHelp');
+  let prompt=null;
+  const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  if(installed) b.hidden=true;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();prompt=e;});
+  addEventListener('appinstalled',()=>{b.hidden=true;help.hidden=true;});
+  b.addEventListener('click',async()=>{
+    if(prompt){prompt.prompt();await prompt.userChoice;prompt=null;return;}
+    const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+    help.textContent=ios?'Open this page in Safari, tap Share, then Add to Home Screen.':'Open your browser menu, then tap Install app or Add to Home screen. If already installed, open it from your home screen.';
+    help.hidden=!help.hidden;
+  });
+})();
 </script>
 
 </body>
